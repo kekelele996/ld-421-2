@@ -27,7 +27,7 @@ export const borrowService = {
     record.status = approved ? BorrowStatus.Approved : BorrowStatus.Rejected;
     record.approverId = approverId;
     const item = equipment.find((entry) => entry.id === record.equipmentId);
-    if (!approved && item) item.status = AssetStatus.InUse;
+    if (approved && item) item.status = AssetStatus.InUse;
     return record;
   },
   confirmReturn(id: string, condition = ReturnCondition.Good) {

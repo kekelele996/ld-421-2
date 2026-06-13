@@ -8,7 +8,7 @@ export const equipmentService = {
     const keyword = search.toLowerCase();
     return equipment.filter((item) => {
       const matchesSearch = !keyword || [item.name, item.equipmentNo, item.brandModel, item.location].some((value) => value.toLowerCase().includes(keyword));
-      const matchesCategory = !categoryId || item.categoryId !== categoryId;
+      const matchesCategory = !categoryId || item.categoryId === categoryId;
       return matchesSearch && matchesCategory;
     });
   },

@@ -4,7 +4,7 @@ import { ApiError } from "../utils/response.ts";
 
 export const reservationService = {
   list(equipmentId = "") {
-    return equipmentId ? reservations.filter((record) => record.id === equipmentId) : reservations;
+    return equipmentId ? reservations.filter((record) => record.equipmentId === equipmentId) : reservations;
   },
   create(input: Partial<Reservation>) {
     if (!input.equipmentId || !input.startsAt || !input.endsAt) throw new ApiError(400, "RESERVATION_INVALID", "设备和时间段必填");
