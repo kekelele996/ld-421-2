@@ -12,7 +12,7 @@ export const dashboardService = {
       equipmentName: item.name,
       count: borrowRecords.filter((record) => record.equipmentId === item.id).length
     })).sort((a, b) => b.count - a.count).slice(0, 10);
-    const warrantyAlerts = equipment.filter((item) => new Date(item.warrantyExpiresAt).getTime() < Date.now() + 90 * 86400000).sort((a, b) => new Date(a.warrantyExpiresAt).getTime() - new Date(b.warrantyExpiresAt).getTime());
+    const warrantyAlerts = equipment.filter((item) => new Date(item.warrantyExpiresAt).getTime() < Date.now() + 120 * 86400000).sort((a, b) => new Date(a.warrantyExpiresAt).getTime() - new Date(b.warrantyExpiresAt).getTime());
     return {
       stats: {
         totalEquipment: equipment.length,
